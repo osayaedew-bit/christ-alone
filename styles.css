@@ -416,3 +416,65 @@
 #testimony-wall .wall-card-by {
   color: #8b7954;
 }
+
+/* CHRIST ALONE — BIBLE SEARCH */
+
+.bible-search {
+  margin: 0 0 30px;
+}
+
+.bible-search label {
+  display: block;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+#bible-search-form {
+  display: flex;
+  gap: 10px;
+}
+
+#bible-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  background: #ffffff0d;
+  color: #f5f0e6;
+  border: 1px solid #ffffff35;
+  font: 13px 'DM Sans', sans-serif;
+}
+
+#bible-search-input::placeholder {
+  color: #a7aaa2;
+}
+
+#bible-search-form button {
+  padding: 14px 20px;
+  background: var(--gold);
+  color: #101a17;
+  border: 0;
+  font: 600 11px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+#bible-search-status {
+  color: var(--gold);
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+#bible-search-results {
+  margin-top: 12px;
+}
+
+@media(max-width:600px) {
+  #bible-search-form {
+    flex-direction: column;
+  }
+
+  #bible-search-form button {
+    width: 100%;
+  }
+}
