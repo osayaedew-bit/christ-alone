@@ -341,3 +341,168 @@ function createCommentSection(item, postType) {
   loadComments();
   return section;
 }
+
+/* CHRIST ALONE — INTERACTIVE BIBLE READER */
+
+const bibleTranslation = document.getElementById('bible-translation');
+const bibleBook = document.getElementById('bible-book');
+const bibleChapter = document.getElementById('bible-chapter');
+const bibleStatus = document.getElementById('bible-status');
+const bibleTitle = document.getElementById('bible-passage-title');
+const bibleVerses = document.getElementById('bible-verses');
+const bibleAttribution = document.getElementById('bible-attribution');
+const biblePrevious = document.getElementById('bible-previous');
+const bibleNext = document.getElementById('bible-next');
+
+let bibleBooks = [];
+let bibleChapters = [];
+let bibleRequest = 0;
+
+async function loadBibleBooks() {
+  try {
+    const response = await fetch('https://bible-api.com/data/web');
+    if (!response.ok) throw new Error('Could not load Bible books.');
+
+    const data = await response.json();
+    bibleBooks = data.books;
+
+    bibleBook.replaceChildren();
+
+    bibleBooks.forEach(book => {
+      const option = document.createElement('option');
+      option.value = book.id;
+      option.textContent = book.name;
+      bibleBook.append(option);
+    });
+
+    bibleBook.value = 'JHN';
+    await loadBibleChapterList();
+
+  } catch (error) {
+    bibleStatus.textContent = 'The Bible reader could not connect. Please refresh and try again.';
+    console.error(error);
+  }
+}
+
+async function loadBibleChapterList() {
+  bibleStatus.textContent = 'Loading chapters...';
+  bibleVerses.replaceChildren();
+  bibleTitle.textContent = '';
+  bibleAttribution.textContent = '';
+
+  try {
+    const translation = bibleTranslation.value;
+    const book = bibleBook.value;
+
+    const response = await fetch(
+      `https://bible-api.com/data/${translation}/${book}`
+    );
+
+    if (!response.ok) throw new Error('Could not load chapters.');
+
+    const data = await response.json();
+    bibleChapters = data.chapters;
+
+    bibleChapter.replaceChildren();
+
+    bibleChapters.forEach(chapter => {
+      const option = document.createElement('option');
+      option.value = chapter.chapter;
+      option.textContent = chapter.chapter;
+      bibleChapter.append(option);
+    });
+
+    bibleChapter.value = '1';
+    await loadBiblePassage();
+
+  } catch (error) {
+    bibleStatus.textContent = 'Chapters are temporarily unavailable. Please try again.';
+    console.error(error);
+  }
+}
+
+async function loadBiblePassage() {
+  const requestNumber = ++bibleRequest;
+
+  bibleStatus.textContent = 'Opening Scripture...';
+  bibleVerses.replaceChildren();
+  bibleTitle.textContent = '';
+  bibleAttribution.textContent = '';
+
+  const translation = bibleTranslation.value;
+  const book = bibleBook.value;
+  const chapter = bibleChapter.value;
+
+  try {
+    const response = await fetch(
+      `https://bible-api.com/data/${translation}/${book}/${chapter}`
+    );
+
+    if (!response.ok) throw new Error('Could not load passage.');
+
+    const data = await response.json();
+
+    if (requestNumber !== bibleRequest) return;
+
+    if (!data.verses || !data.verses.length) {
+      throw new Error('No verses returned.');
+    }
+
+    bibleStatus.textContent = '';
+    bibleTitle.textContent =
+      `${data.verses[0].book} ${chapter}`;
+
+    data.verses.forEach(verse => {
+      const row = document.createElement('p');
+      row.className = 'bible-verse';
+
+      const number = document.createElement('span');
+      number.className = 'bible-verse-number';
+      number.textContent = verse.verse;
+
+      const text = document.createElement('span');
+      text.textContent = verse.text.trim();
+
+      row.append(number, text);
+      bibleVerses.append(row);
+    });
+
+    bibleAttribution.textContent =
+      `${data.translation.name} · ${data.translation.license || 'Translation information'}`;
+
+    updateBibleNavigation();
+
+  } catch (error) {
+    if (requestNumber !== bibleRequest) return;
+    bibleStatus.textContent = 'This passage is temporarily unavailable. Please try again.';
+    console.error(error);
+  }
+}
+
+function updateBibleNavigation() {
+  const current = Number(bibleChapter.value);
+  biblePrevious.disabled = current <= 1;
+  bibleNext.disabled = current >= bibleChapters.length;
+}
+
+bibleTranslation.addEventListener('change', loadBibleChapterList);
+bibleBook.addEventListener('change', loadBibleChapterList);
+bibleChapter.addEventListener('change', loadBiblePassage);
+
+biblePrevious.addEventListener('click', () => {
+  const current = Number(bibleChapter.value);
+  if (current > 1) {
+    bibleChapter.value = String(current - 1);
+    loadBiblePassage();
+  }
+});
+
+bibleNext.addEventListener('click', () => {
+  const current = Number(bibleChapter.value);
+  if (current < bibleChapters.length) {
+    bibleChapter.value = String(current + 1);
+    loadBiblePassage();
+  }
+});
+
+loadBibleBooks();
