@@ -509,19 +509,20 @@ loadBibleBooks();
 
 /* CHRIST ALONE — BIBLE PASSAGE SEARCH */
 
-const bibleSearchForm = document.getElementById('bible-search-form');
+const bibleSearchButton = document.getElementById('bible-search-button');
 const bibleSearchInput = document.getElementById('bible-search-input');
 const bibleSearchStatus = document.getElementById('bible-search-status');
 const bibleSearchResults = document.getElementById('bible-search-results');
 
-if (bibleSearchForm) {
-  bibleSearchForm.addEventListener('submit', async function(event) {
-    event.preventDefault();
-
+if (bibleSearchButton) {
+  bibleSearchButton.addEventListener('click', async function() {
     const reference = bibleSearchInput.value.trim();
     const translation = bibleTranslation.value;
 
-    if (!reference) return;
+    if (!reference) {
+      bibleSearchStatus.textContent = 'Enter a Bible reference first.';
+      return;
+    }
 
     bibleSearchStatus.textContent = 'Searching the Scriptures...';
     bibleSearchResults.replaceChildren();
@@ -533,13 +534,11 @@ if (bibleSearchForm) {
 
       const response = await fetch(url);
 
-      if (!response.ok) {
-        throw new Error('Passage not found.');
-      }
+      if (!response.ok) throw new Error('Passage not found.');
 
       const data = await response.json();
 
-      if (!data.verses || data.verses.length === 0) {
+      if (!data.verses || !data.verses.length) {
         throw new Error('No verses found.');
       }
 
