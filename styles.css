@@ -670,3 +670,88 @@
     line-height: 1.8;
   }
 }
+
+/* CHRIST ALONE — DEVOTIONAL ARCHIVE */
+
+.devotional-archive {
+  margin-top: 55px;
+  padding-top: 40px;
+  border-top: 1px solid #ffffff20;
+}
+
+.archive-heading h3 {
+  color: #f5f0e6;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.archive-heading p {
+  color: #c7c6bc;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.archive-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.archive-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px;
+  background: #ffffff08;
+  border: 1px solid #ffffff20;
+  transition: border-color .25s ease, background .25s ease;
+}
+
+.archive-entry:hover {
+  border-color: var(--gold);
+  background: #ffffff0d;
+}
+
+.archive-entry-day {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.archive-entry h4 {
+  color: #f5f0e6;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  margin-top: 7px;
+}
+
+.archive-view-button {
+  flex-shrink: 0;
+  padding: 10px 12px;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.archive-view-button:hover {
+  background: var(--gold);
+  color: #101a17;
+}
+
+@media (max-width: 650px) {
+  .archive-list {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-entry {
+    padding: 17px;
+  }
+}
