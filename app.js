@@ -648,3 +648,75 @@ function renderSavedBibleVerses() {
 }
 
 renderSavedBibleVerses();
+
+
+
+/* CHRIST ALONE — DAILY SCRIPTURE & DEVOTIONAL */
+
+(function () {
+  const dateElement = document.getElementById('daily-date');
+  const referenceElement = document.getElementById('daily-scripture-reference');
+  const scriptureElement = document.getElementById('daily-scripture-text');
+  const reflectionElement = document.getElementById('daily-reflection');
+
+  if (!dateElement || !referenceElement || !scriptureElement || !reflectionElement) {
+    return;
+  }
+
+  const devotionals = [
+    {
+      reference: 'John 14:6',
+      scripture: 'Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.',
+      reflection: 'Jesus does not merely show us a way to God; He is the way. He is the truth that reveals the Father and the life that brings us into fellowship with Him. Christianity is not centred on a philosophy or a human achievement. It is centred on the person of Jesus Christ. In Him, we find our access to the Father.'
+    },
+    {
+      reference: 'John 1:14',
+      scripture: 'And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth.',
+      reflection: 'The eternal Word entered human history in the person of Jesus Christ. God did not remain distant from humanity; the Son came among us. In Jesus, we see the glory of God revealed through grace and truth. He is not simply a teacher sent from God. He is God the Son, who came to make the Father known.'
+    },
+    {
+      reference: 'Colossians 1:15',
+      scripture: 'Who is the image of the invisible God, the firstborn of every creature:',
+      reflection: 'Jesus makes the invisible God known. When we look to Christ, we see the perfect revelation of the Father. He is supreme over creation, not merely part of it. Our understanding of who God is must therefore begin and remain with Jesus, the image of the invisible God.'
+    },
+    {
+      reference: 'Romans 5:8',
+      scripture: 'But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.',
+      reflection: 'The cross reveals the depth of God’s love. Christ did not wait for us to become worthy before giving Himself for us. While we were still sinners, He died in our place. Our hope rests not in the strength of our goodness, but in the finished work of Jesus Christ.'
+    },
+    {
+      reference: 'Philippians 2:8',
+      scripture: 'And being found in fashion as a man, he humbled himself, and became obedient unto death, even the death of the cross.',
+      reflection: 'The humility of Jesus is beyond comparison. The Son of God willingly took the form of a servant and obeyed the Father even unto death on a cross. His sacrifice was not an accident or a defeat. It was the willing obedience through which He accomplished our redemption.'
+    },
+    {
+      reference: 'Hebrews 1:3',
+      scripture: 'Who being the brightness of his glory, and the express image of his person, and upholding all things by the word of his power, when he had by himself purged our sins, sat down on the right hand of the Majesty on high;',
+      reflection: 'Jesus is the radiance of God’s glory and the exact representation of His being. The One who sustains all things by His powerful word also made purification for our sins. His sacrifice was sufficient, and He is exalted at the Father’s right hand. Our confidence rests in the greatness and completed work of Christ.'
+    },
+    {
+      reference: 'Revelation 1:17–18',
+      scripture: 'And when I saw him, I fell at his feet as dead. And he laid his right hand upon me, saying unto me, Fear not; I am the first and the last: I am he that liveth, and was dead; and, behold, I am alive for evermore, Amen; and have the keys of hell and of death.',
+      reflection: 'Jesus is the first and the last, the One who died and is alive for evermore. Death could not hold Him. The risen Christ reigns with authority over death itself. Our faith is anchored in a living Saviour, not a memory of someone who once lived. Jesus Christ is alive for evermore.'
+    }
+  ];
+
+  function showDailyDevotional() {
+    const today = new Date();
+    const dayIndex = today.getDay();
+    const devotional = devotionals[dayIndex];
+
+    dateElement.textContent = today.toLocaleDateString('en-GB', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+
+    referenceElement.textContent = devotional.reference;
+    scriptureElement.textContent = devotional.scripture;
+    reflectionElement.textContent = devotional.reflection;
+  }
+
+  showDailyDevotional();
+})();
