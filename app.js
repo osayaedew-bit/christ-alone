@@ -575,3 +575,66 @@ if (bibleSearchButton) {
     }
   });
 }
+/* CHRIST ALONE — SAVED BIBLE VERSES */
+
+function getSavedBibleVerses() {
+  return JSON.parse(localStorage.getItem('christAloneSavedVerses') || '[]');
+}
+
+function saveBibleVerse(reference, verseText, translation) {
+  const saved = getSavedBibleVerses();
+
+  if (saved.some(item => item.reference === reference && item.translation === translation)) {
+    alert('This verse is already saved.');
+    return;
+  }
+
+  saved.push({
+    reference,
+    text: verseText,
+    translation,
+    date: new Date().toISOString()
+  });
+
+  localStorage.setItem('christAloneSavedVerses', JSON.stringify(saved));
+  renderSavedBibleVerses();
+}
+
+function renderSavedBibleVerses() {
+  const container = document.getElementById('saved-bible-verses');
+  if (!container) return;
+
+  const saved = getSavedBibleVerses();
+  container.replaceChildren();
+
+  if (saved.length === 0) {
+    container.textContent = 'Your saved Scriptures will appear here.';
+    return;
+  }
+
+  saved.forEach((item, index) => {
+    const card = document.createElement('div');
+    card.className = 'saved-verse-card';
+
+    const heading = document.createElement('h4');
+    heading.textContent = item.reference + ' · ' + item.translation.toUpperCase();
+
+    const verse = document.createElement('p');
+    verse.textContent = item.text;
+
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'Remove';
+    remove.addEventListener('click', () => {
+      const updated = getSavedBibleVerses();
+      updated.splice(index, 1);
+      localStorage.setItem('christAloneSavedVerses', JSON.stringify(updated));
+      renderSavedBibleVerses();
+    });
+
+    card.append(heading, verse, remove);
+    container.append(card);
+  });
+}
+
+renderSavedBibleVerses();
