@@ -506,3 +506,73 @@ bibleNext.addEventListener('click', () => {
 });
 
 loadBibleBooks();
+
+/* CHRIST ALONE — BIBLE PASSAGE SEARCH */
+
+const bibleSearchForm = document.getElementById('bible-search-form');
+const bibleSearchInput = document.getElementById('bible-search-input');
+const bibleSearchStatus = document.getElementById('bible-search-status');
+const bibleSearchResults = document.getElementById('bible-search-results');
+
+if (bibleSearchForm) {
+  bibleSearchForm.addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const reference = bibleSearchInput.value.trim();
+    const translation = bibleTranslation.value;
+
+    if (!reference) return;
+
+    bibleSearchStatus.textContent = 'Searching the Scriptures...';
+    bibleSearchResults.replaceChildren();
+
+    try {
+      const url =
+        `https://bible-api.com/${encodeURIComponent(reference)}` +
+        `?translation=${encodeURIComponent(translation)}`;
+
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        throw new Error('Passage not found.');
+      }
+
+      const data = await response.json();
+
+      if (!data.verses || data.verses.length === 0) {
+        throw new Error('No verses found.');
+      }
+
+      const heading = document.createElement('h3');
+      heading.textContent = data.reference || reference;
+      heading.style.color = 'var(--gold)';
+      heading.style.fontFamily = "'Cormorant Garamond', serif";
+      heading.style.fontSize = '30px';
+
+      bibleSearchResults.append(heading);
+
+      data.verses.forEach(verse => {
+        const paragraph = document.createElement('p');
+        paragraph.className = 'bible-verse';
+
+        const number = document.createElement('span');
+        number.className = 'bible-verse-number';
+        number.textContent = verse.verse;
+
+        const verseText = document.createElement('span');
+        verseText.textContent = verse.text.trim();
+
+        paragraph.append(number, verseText);
+        bibleSearchResults.append(paragraph);
+      });
+
+      bibleSearchStatus.textContent =
+        `Found in ${data.translation_name || translation.toUpperCase()}.`;
+
+    } catch (error) {
+      bibleSearchStatus.textContent =
+        'We could not find that passage. Check the reference and try again.';
+      console.error(error);
+    }
+  });
+}
