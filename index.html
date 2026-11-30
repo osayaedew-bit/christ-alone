@@ -17,6 +17,55 @@
 <section class="intro section-wrap"><div class="section-kicker">OUR FOUNDATION</div><div class="intro-grid"><h2>Not a platform for personalities.<br><em>A place that points to Christ.</em></h2><p>Christ Alone exists to direct hearts and attention to Jesus Christ — His life, His teachings, His sacrifice and His resurrection. No denominational competition. No celebrity culture. Just Jesus, Scripture and a community learning to walk in His way.</p></div></section>
 <section class="feature-band" id="word"><div class="feature-image bible-image"></div><div class="feature-copy"><div class="section-kicker">01 / THE WORD OF GOD</div><h2>Rooted in the<br><em>Word.</em></h2><p>Read Scripture, reflect on its meaning and grow in the knowledge of God. The Bible is our foundation, not an accessory.</p><a class="arrow-link" href="#scripture">Read today's passage <span>↗</span></a></div></section>
 <section class="scripture section-wrap" id="scripture"><div class="section-kicker">SCRIPTURE FOR THE JOURNEY</div><blockquote>“And he is the head of the body, the church: who is the beginning, the firstborn from the dead; that in all things he might have the preeminence.”</blockquote><p class="verse-ref">COLOSSIANS 1:18 · KING JAMES VERSION</p><p class="small-note">More Bible translations and reading plans can be connected when the site is configured with a properly licensed Bible source.</p></section>
+
+<section class="bible-reader section-wrap" id="bible-reader">
+  <div class="section-kicker">THE WORD OF GOD</div>
+  <h2>Open the <em>Scriptures.</em></h2>
+  <p class="bible-intro">Read, explore and meditate on the living Word of God.</p>
+
+  <div class="bible-controls">
+    <div>
+      <label for="bible-translation">Translation</label>
+      <select id="bible-translation">
+        <option value="web">World English Bible (WEB)</option>
+        <option value="kjv">King James Version (KJV)</option>
+        <option value="bsb">Berean Standard Bible (BSB)</option>
+        <option value="asv">American Standard Version (ASV)</option>
+        <option value="bbe">Bible in Basic English (BBE)</option>
+        <option value="darby">Darby Bible</option>
+        <option value="dra">Douay-Rheims (DRA)</option>
+        <option value="oeb-cw">Open English Bible (OEB)</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="bible-book">Book</label>
+      <select id="bible-book">
+        <option value="">Loading books...</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="bible-chapter">Chapter</label>
+      <select id="bible-chapter">
+        <option value="1">1</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="bible-passage">
+    <p id="bible-status" aria-live="polite">Preparing the Bible reader...</p>
+    <h3 id="bible-passage-title"></h3>
+    <div id="bible-verses"></div>
+    <p id="bible-attribution" class="bible-attribution"></p>
+  </div>
+
+  <div class="bible-navigation">
+    <button id="bible-previous" type="button">← Previous chapter</button>
+    <button id="bible-next" type="button">Next chapter →</button>
+  </div>
+</section>
+
 <section class="daily section-wrap" id="devotional"><div class="section-kicker">02 / DAILY WALK WITH JESUS</div><div class="daily-grid"><div><h2>Faith is lived<br><em>one day at a time.</em></h2><p>Pause. Read. Reflect. Respond. Make room each day to listen to the Word and follow Jesus in the ordinary moments of life.</p></div><div class="daily-card"><span class="card-label">A DAILY REMINDER</span><h3>Keep your eyes<br>on Christ.</h3><p>Let His words shape your thoughts, your choices and the way you love others today.</p><span class="card-ref">HEBREWS 12:2</span></div></div></section>
 <section class="community" id="prayer"><div class="community-inner"><div class="section-kicker">03 / PRAYER COMMUNITY</div><h2>You don't have to<br>carry it <em>alone.</em></h2><p>Share a prayer request with the community. Let others stand with you in faith. Please avoid posting private details you would not want shared publicly.</p><form id="prayer-form" class="submission-form"><label for="prayer-name">Name <span>(optional)</span></label><input id="prayer-name" maxlength="60" placeholder="How should we address you?"><label for="prayer-text">Your prayer request</label><textarea id="prayer-text" maxlength="1200" required placeholder="Share what you would like prayer for..."></textarea><button class="button button-gold" type="submit">Submit prayer request <span>↗</span></button><p class="form-message" id="prayer-message" aria-live="polite">This demo stores submissions only in this browser. A shared prayer wall requires the secure database setup described in the setup guide.</p></form>
 <div id="prayer-wall" class="community-wall" aria-live="polite">
