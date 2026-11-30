@@ -168,7 +168,8 @@ async function loadPrayerWall() {
   data.forEach(item => {
     const card = document.createElement('article');
     card.className = 'wall-card';
-
+card.dataset.postId = item.id;
+card.dataset.postType = 'prayer';
     card.append(
       safeText('p', 'wall-card-body', item.body),
       safeText('small', 'wall-card-by', item.display_name || 'Anonymous')
@@ -218,7 +219,8 @@ async function loadTestimonyWall() {
   data.forEach(item => {
     const card = document.createElement('article');
     card.className = 'wall-card';
-
+card.dataset.postId = item.id;
+card.dataset.postType = 'testimony';
     card.append(
       safeText('h4', 'wall-card-title', item.title || 'A testimony'),
       safeText('p', 'wall-card-body', item.body),
