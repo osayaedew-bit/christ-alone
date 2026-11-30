@@ -478,3 +478,56 @@
     width: 100%;
   }
 }
+/* CHRIST ALONE — SAVED SCRIPTURES */
+
+.saved-verses-section {
+  margin-top: 45px;
+  padding: 25px;
+  background: #ffffff08;
+  border: 1px solid #ffffff20;
+}
+
+.saved-verses-section h3 {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.saved-verses-section p {
+  color: #d5d5ce;
+  line-height: 1.7;
+}
+
+.saved-verse-card {
+  padding: 18px;
+  margin-top: 15px;
+  border: 1px solid #ffffff25;
+  background: #ffffff08;
+}
+
+.saved-verse-card h4 {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.save-bible-verse,
+.saved-verse-card button {
+  margin: 10px 0;
+  padding: 9px 14px;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.save-bible-verse:hover,
+.saved-verse-card button:hover {
+  background: var(--gold);
+  color: #101a17;
+}
+
+#saved-bible-verses {
+  margin-top: 20px;
+}
