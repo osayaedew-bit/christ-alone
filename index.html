@@ -23,6 +23,21 @@
   <h2>Open the <em>Scriptures.</em></h2>
   <p class="bible-intro">Read, explore and meditate on the living Word of God.</p>
 
+<div class="bible-search">
+  <label for="bible-search-input">FIND A SCRIPTURE</label>
+  <form id="bible-search-form">
+    <input
+      id="bible-search-input"
+      type="search"
+      placeholder="Try John 3:16 or Psalm 23"
+      required
+    >
+    <button type="submit">Search Scripture ↗</button>
+  </form>
+  <p id="bible-search-status" aria-live="polite"></p>
+  <div id="bible-search-results"></div>
+</div>
+
   <div class="bible-controls">
     <div>
       <label for="bible-translation">Translation</label>
