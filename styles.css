@@ -59,6 +59,116 @@
 
 #testimony-wall .wall-card-body {
   color: #5e635b;
+} /* CHRIST ALONE — COMMUNITY COMMENTS */
+
+.comment-section {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff24;
+}
+
+.comment-heading {
+  margin: 0 0 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  color: var(--gold);
+}
+
+.comment-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.comment-card {
+  padding: 12px;
+  background: #ffffff0a;
+  border-left: 1px solid var(--gold);
+}
+
+.comment-body {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #e1e2da;
+  white-space: pre-wrap;
+}
+
+.comment-author {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+
+.comment-form {
+  display: grid;
+  gap: 10px;
+}
+
+.comment-form input,
+.comment-form textarea {
+  width: 100%;
+  padding: 12px;
+  color: #f5f0e6;
+  background: #ffffff0a;
+  border: 1px solid #ffffff30;
+  font: inherit;
+  font-size: 12px;
+}
+
+.comment-form textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.comment-submit {
+  justify-self: start;
+  padding: 11px 18px;
+  background: var(--gold);
+  color: #101a17;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.comment-submit:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.comment-message {
+  margin: 0;
+  font-size: 11px;
+  color: var(--gold);
+}
+
+#testimony-wall .comment-section {
+  border-top-color: #101a1730;
+}
+
+#testimony-wall .comment-heading {
+  color: #8b7954;
+}
+
+#testimony-wall .comment-card {
+  background: #101a1708;
+}
+
+#testimony-wall .comment-body {
+  color: #5e635b;
+}
+
+#testimony-wall .comment-form input,
+#testimony-wall .comment-form textarea {
+  color: var(--ink);
+  background: #101a1708;
+  border-color: #101a1730;
+}
+
+#testimony-wall .comment-author {
+  color: #8b7954;
 }
 
 #testimony-wall .wall-card-by {
