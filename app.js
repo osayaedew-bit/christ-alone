@@ -701,22 +701,78 @@ renderSavedBibleVerses();
     }
   ];
 
-  function showDailyDevotional() {
-    const today = new Date();
-    const dayIndex = today.getDay();
-    const devotional = devotionals[dayIndex];
+  
+  const archiveList = document.getElementById('devotional-archive-list');
 
-    dateElement.textContent = today.toLocaleDateString('en-GB', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    });
+  const dayNames = [
+    'Sunday',
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday'
+  ];
+
+  function displayDevotional(index, fromArchive = false) {
+    const devotional = devotionals[index];
+
+    const today = new Date();
+
+    dateElement.textContent = fromArchive
+      ? dayNames[index] + ' · Devotional archive'
+      : today.toLocaleDateString('en-GB', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
 
     referenceElement.textContent = devotional.reference;
     scriptureElement.textContent = devotional.scripture;
     reflectionElement.textContent = devotional.reflection;
+
+    document.querySelector('.devotional-card').scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
   }
 
-  showDailyDevotional();
+  function renderDevotionalArchive() {
+    if (!archiveList) return;
+
+    archiveList.replaceChildren();
+
+    devotionals.forEach((devotional, index) => {
+      const entry = document.createElement('div');
+      entry.className = 'archive-entry';
+
+      const details = document.createElement('div');
+      details.className = 'archive-entry-details';
+
+      const day = document.createElement('span');
+      day.className = 'archive-entry-day';
+      day.textContent = dayNames[index];
+
+      const reference = document.createElement('h4');
+      reference.textContent = devotional.reference;
+
+      details.append(day, reference);
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'archive-view-button';
+      button.textContent = 'Read reflection ↗';
+
+      button.addEventListener('click', () => {
+        displayDevotional(index, true);
+      });
+
+      entry.append(details, button);
+      archiveList.append(entry);
+    });
+  }
+
+  renderDevotionalArchive();
+  displayDevotional(new Date().getDay());
 })();
