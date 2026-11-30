@@ -1,0 +1,317 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Christ Alone — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101a17;--gold:#c8ad75;--paper:#f2eee5;--muted:#a9aa9e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:'DM Sans',sans-serif}
+header{padding:24px 6%;border-bottom:1px solid #ffffff20;display:flex;justify-content:space-between;align-items:center}
+.brand{color:var(--paper);text-decoration:none;letter-spacing:2px;font-size:13px}
+.brand b{color:var(--gold)}
+main{width:min(1000px,90%);margin:55px auto 90px}
+.kicker{color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500}
+h1{font-size:clamp(42px,7vw,68px);margin:10px 0}
+.intro{color:var(--muted);line-height:1.7;max-width:620px}
+.panel{margin-top:28px;padding:clamp(20px,4vw,34px);background:#ffffff09;border:1px solid #ffffff20}
+label{display:block;margin:16px 0 7px;font-size:12px;color:var(--muted)}
+input{width:100%;padding:14px;background:#ffffff0c;border:1px solid #ffffff30;color:white;font:inherit}
+button{border:0;padding:12px 18px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.primary{background:var(--gold);color:var(--ink);margin-top:18px}
+.quiet{background:#ffffff16;color:var(--paper)}
+.danger{background:#7c3732;color:white}
+.message{font-size:12px;line-height:1.6;color:var(--gold);margin-top:14px}
+.error{color:#f0a49a}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.tab{background:#ffffff12;color:var(--paper)}
+.tab.active{background:var(--gold);color:var(--ink)}
+.item{padding:22px 0;border-top:1px solid #ffffff24}
+.item h3{font-size:26px;margin:5px 0 10px}
+.meta{color:var(--gold);font-size:10px;letter-spacing:1px}
+.body{white-space:pre-wrap;line-height:1.75;color:#e4e1d8;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.empty{color:var(--muted);font-size:13px;padding:24px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="./">CHRIST <b>ALONE</b> · ADMIN</a>
+<button id="signout" class="quiet" hidden>Sign out</button>
+</header>
+
+<main>
+<p class="kicker">PRIVATE COMMUNITY MANAGEMENT</p>
+<h1>Moderation<br><em>Dashboard.</em></h1>
+<p class="intro">Review submissions before they appear on the public Christ Alone website. Only an authorised community administrator can use this page.</p>
+
+<section id="login-panel" class="panel">
+<h2>Administrator sign in</h2>
+<form id="login-form">
+<label for="email">Email address</label>
+<input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required>
+<button class="primary" type="submit">Sign in securely</button>
+</form>
+<p id="login-message" class="message" role="status"></p>
+</section>
+
+<section id="dashboard" hidden>
+<div class="panel">
+<div class="toolbar">
+<div>
+<span class="kicker">ADMINISTRATOR</span>
+<p id="admin-email" class="intro"></p>
+</div>
+<button id="refresh" class="quiet">Refresh submissions</button>
+</div>
+
+<div class="tabs">
+<button class="tab active" data-kind="prayers">Prayer requests <span id="prayer-count">0</span></button>
+<button class="tab" data-kind="testimonies">Testimonies <span id="testimony-count">0</span></button>
+<button class="tab" data-kind="comments">Comments <span id="comment-count">0</span></button>
+</div>
+
+<p id="dashboard-message" class="message" role="status"></p>
+<div id="queue"></div>
+</div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+const SUPABASE_URL = 'https://qkgbthuhbzvxabvrrpgi.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_sfrJW33givH0bVIiz4lYbw_F8d8Mu_O';
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+const loginPanel = $('login-panel');
+const dashboard = $('dashboard');
+const queue = $('queue');
+
+let currentKind = 'prayers';
+let records = {prayers:[],testimonies:[],comments:[]};
+
+function say(id,message,isError=false){
+const el=$(id);
+el.textContent=message;
+el.classList.toggle('error',isError);
+}
+
+function make(tag,className,value){
+const el=document.createElement(tag);
+if(className)el.className=className;
+if(value!==undefined)el.textContent=value;
+return el;
+}
+
+function showLogin(message='',error=false){
+loginPanel.hidden=false;
+dashboard.hidden=true;
+$('signout').hidden=true;
+say('login-message',message,error);
+}
+
+function showDashboard(user){
+loginPanel.hidden=true;
+dashboard.hidden=false;
+$('signout').hidden=false;
+$('admin-email').textContent=user.email||'Administrator';
+}
+
+async function verifyAdmin(user){
+const {data,error}=await db.from('community_admins')
+.select('user_id')
+.eq('user_id',user.id)
+.maybeSingle();
+
+if(error)throw error;
+if(!data)throw new Error('This account is not listed as a Christ Alone administrator.');
+}
+
+async function loadAll(){
+say('dashboard-message','Loading pending submissions…');
+
+const requests=await Promise.all([
+db.from('prayer_requests')
+.select('id,display_name,body,created_at,status')
+.eq('status','pending').order('created_at',{ascending:true}),
+
+db.from('testimonies')
+.select('id,display_name,title,body,created_at,status')
+.eq('status','pending').order('created_at',{ascending:true}),
+
+db.from('community_comments')
+.select('id,display_name,body,created_at,status,prayer_request_id,testimony_id')
+.eq('status','pending').order('created_at',{ascending:true})
+]);
+
+const labels=['Prayer requests','Testimonies','Comments'];
+const errorIndex=requests.findIndex(r=>r.error);
+
+if(errorIndex!==-1){
+console.error(requests[errorIndex].error);
+say('dashboard-message',labels[errorIndex]+' could not be loaded: '+requests[errorIndex].error.message,true);
+return;
+}
+
+records={
+prayers:requests[0].data||[],
+testimonies:requests[1].data||[],
+comments:requests[2].data||[]
+};
+
+$('prayer-count').textContent=records.prayers.length;
+$('testimony-count').textContent=records.testimonies.length;
+$('comment-count').textContent=records.comments.length;
+
+say('dashboard-message','Pending submissions are shown below.');
+render();
+}
+
+function render(){
+queue.replaceChildren();
+const items=records[currentKind]||[];
+
+if(!items.length){
+queue.append(make('p','empty','There are no pending '+currentKind+' right now.'));
+return;
+}
+
+items.forEach(item=>{
+const article=make('article','item');
+let heading='Prayer request';
+let body=item.body||'';
+let meta=(item.display_name||'Anonymous')+' · '+new Date(item.created_at).toLocaleString();
+
+if(currentKind==='testimonies')heading=item.title||'A testimony';
+
+if(currentKind==='comments'){
+heading='Community comment';
+meta+=(item.prayer_request_id?' · On a prayer request':' · On a testimony');
+}
+
+article.append(
+make('div','meta',meta),
+make('h3','',heading),
+make('p','body',body)
+);
+
+const actions=make('div','actions');
+const approve=make('button','primary','Approve');
+const reject=make('button','danger','Reject');
+
+approve.addEventListener('click',()=>moderate(item.id,'approved',approve,reject));
+reject.addEventListener('click',()=>moderate(item.id,'rejected',approve,reject));
+
+actions.append(approve,reject);
+article.append(actions);
+queue.append(article);
+});
+}
+
+async function moderate(id,status,approve,reject){
+approve.disabled=true;
+reject.disabled=true;
+
+const table=currentKind==='prayers'
+?'prayer_requests'
+:currentKind==='testimonies'
+?'testimonies'
+:'community_comments';
+
+const {error}=await db.from(table).update({status}).eq('id',id);
+
+if(error){
+console.error(error);
+say('dashboard-message','Could not update this item: '+error.message,true);
+approve.disabled=false;
+reject.disabled=false;
+return;
+}
+
+records[currentKind]=records[currentKind].filter(item=>item.id!==id);
+
+if(currentKind==='prayers')$('prayer-count').textContent=records.prayers.length;
+if(currentKind==='testimonies')$('testimony-count').textContent=records.testimonies.length;
+if(currentKind==='comments')$('comment-count').textContent=records.comments.length;
+
+say('dashboard-message','Item marked '+status+'.');
+render();
+}
+
+$('login-form').addEventListener('submit',async event=>{
+event.preventDefault();
+
+const button=event.currentTarget.querySelector('button[type="submit"]');
+button.disabled=true;
+say('login-message','Signing in…');
+
+const {data,error}=await db.auth.signInWithPassword({
+email:$('email').value.trim(),
+password:$('password').value
+});
+
+button.disabled=false;
+
+if(error){
+say('login-message',error.message,true);
+return;
+}
+
+try{
+await verifyAdmin(data.user);
+showDashboard(data.user);
+await loadAll();
+}catch(err){
+await db.auth.signOut();
+showLogin(err.message,true);
+}
+});
+
+$('signout').addEventListener('click',async()=>{
+await db.auth.signOut();
+showLogin('You have signed out.');
+});
+
+$('refresh').addEventListener('click',loadAll);
+
+document.querySelectorAll('.tab').forEach(tab=>{
+tab.addEventListener('click',()=>{
+currentKind=tab.dataset.kind;
+document.querySelectorAll('.tab').forEach(t=>{
+t.classList.toggle('active',t===tab);
+});
+render();
+});
+});
+
+db.auth.getSession().then(async({data})=>{
+if(!data.session){
+showLogin();
+return;
+}
+
+try{
+await verifyAdmin(data.session.user);
+showDashboard(data.session.user);
+await loadAll();
+}catch(err){
+await db.auth.signOut();
+showLogin(err.message,true);
+}
+});
+})();
+</script>
+</body>
+</html>
