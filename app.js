@@ -463,7 +463,17 @@ async function loadBiblePassage() {
       const text = document.createElement('span');
       text.textContent = verse.text.trim();
 
-      row.append(number, text);
+      const saveButton = document.createElement('button');
+saveButton.type = 'button';
+saveButton.textContent = '＋ Save';
+saveButton.className = 'save-bible-verse';
+
+saveButton.addEventListener('click', () => {
+  const reference = `${data.verses[0].book} ${chapter}:${verse.verse}`;
+  saveBibleVerse(reference, verse.text.trim(), translation);
+});
+
+row.append(number, text, saveButton);
       bibleVerses.append(row);
     });
 
