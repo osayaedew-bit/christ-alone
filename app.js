@@ -235,3 +235,110 @@ card.dataset.postType = 'testimony';
 
 loadPrayerWall();
 loadTestimonyWall();
+// CHRIST ALONE — COMMUNITY COMMENTS
+
+function createCommentSection(item, postType) {
+  const section = document.createElement('div');
+  section.className = 'comment-section';
+
+  const foreignKey = postType === 'prayer'
+    ? 'prayer_request_id'
+    : 'testimony_id';
+
+  const heading = safeText('h5', 'comment-heading', 'Community comments');
+  const list = safeText('div', 'comment-list', 'Loading comments…');
+
+  const form = document.createElement('form');
+  form.className = 'comment-form';
+
+  const nameInput = document.createElement('input');
+  nameInput.type = 'text';
+  nameInput.maxLength = 60;
+  nameInput.placeholder = 'Your name (optional)';
+
+  const bodyInput = document.createElement('textarea');
+  bodyInput.maxLength = 1000;
+  bodyInput.required = true;
+  bodyInput.placeholder = 'Write an encouraging comment…';
+
+  const button = document.createElement('button');
+  button.type = 'submit';
+  button.className = 'comment-submit';
+  button.textContent = 'Post comment';
+
+  const message = safeText('p', 'comment-message', '');
+
+  form.append(nameInput, bodyInput, button, message);
+  section.append(heading, list, form);
+
+  async function loadComments() {
+    const { data, error } = await db
+      .from('community_comments')
+      .select('id, display_name, body, created_at')
+      .eq(foreignKey, item.id)
+      .eq('status', 'approved')
+      .order('created_at', { ascending: true })
+      .limit(30);
+
+    list.replaceChildren();
+
+    if (error) {
+      console.error(error);
+      list.append(safeText('p', 'wall-empty', 'Comments are temporarily unavailable.'));
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      list.append(safeText('p', 'wall-empty', 'Be the first to leave an encouraging comment.'));
+      return;
+    }
+
+    data.forEach(comment => {
+      const card = document.createElement('div');
+      card.className = 'comment-card';
+
+      card.append(
+        safeText('p', 'comment-body', comment.body),
+        safeText('small', 'comment-author', comment.display_name || 'Anonymous')
+      );
+
+      list.append(card);
+    });
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const body = bodyInput.value.trim();
+
+    if (body.length < 2) {
+      message.textContent = 'Please write a comment before submitting.';
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = 'Submitting your comment…';
+
+    const { error } = await db
+      .from('community_comments')
+      .insert([{
+        [foreignKey]: item.id,
+        display_name: nameInput.value.trim() || 'Anonymous',
+        body
+      }]);
+
+    button.disabled = false;
+
+    if (error) {
+      console.error(error);
+      message.textContent = 'We could not submit your comment. Please try again.';
+      return;
+    }
+
+    form.reset();
+    message.textContent = 'Thank you! Your comment will appear after moderation.';
+  });
+
+  loadComments();
+  return section;
+}
