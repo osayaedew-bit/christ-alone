@@ -281,6 +281,138 @@
   color: #8b7954;
 }
 
+/* CHRIST ALONE — BIBLE READER */
+
+.bible-reader {
+  background: #101a17;
+  color: #f5f0e6;
+}
+
+.bible-reader h2 {
+  font: 500 clamp(45px, 5vw, 70px)/1 'Cormorant Garamond', serif;
+  margin: 25px 0 15px;
+}
+
+.bible-reader h2 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.bible-intro {
+  color: #c0c7bd;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.bible-controls {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr .6fr;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.bible-controls label {
+  display: block;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+.bible-controls select {
+  width: 100%;
+  padding: 14px;
+  background: #ffffff0d;
+  color: #f5f0e6;
+  border: 1px solid #ffffff35;
+  font: 12px 'DM Sans', sans-serif;
+}
+
+.bible-controls select option {
+  background: #101a17;
+  color: white;
+}
+
+.bible-passage {
+  background: #ffffff08;
+  border: 1px solid #ffffff20;
+  padding: clamp(22px, 5vw, 55px);
+}
+
+#bible-status {
+  font-size: 11px;
+  color: var(--gold);
+}
+
+#bible-passage-title {
+  font: 500 38px 'Cormorant Garamond', serif;
+  color: var(--gold);
+  margin: 20px 0 30px;
+}
+
+.bible-verse {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  margin: 0 0 20px;
+  font: 19px/1.9 'Cormorant Garamond', serif;
+  color: #eee9df;
+}
+
+.bible-verse-number {
+  font: 10px 'DM Sans', sans-serif;
+  color: var(--gold);
+  padding-top: 7px;
+}
+
+.bible-attribution {
+  font-size: 10px;
+  line-height: 1.7;
+  color: #aaa99e;
+  border-top: 1px solid #ffffff20;
+  padding-top: 18px;
+  margin-top: 30px;
+}
+
+.bible-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.bible-navigation button {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 14px 18px;
+  font: 11px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+.bible-navigation button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+@media(max-width:600px) {
+  .bible-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .bible-verse {
+    font-size: 17px;
+  }
+
+  .bible-navigation button {
+    padding: 12px;
+    font-size: 10px;
+  }
+}
+
+
 #testimony-wall .wall-card-by {
   color: #8b7954;
 }
