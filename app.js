@@ -176,7 +176,6 @@ card.dataset.postType = 'prayer';
     );
 
     card.append(createCommentSection(item, 'prayer'));
-    
     root.append(card);
   });
 }
@@ -228,7 +227,7 @@ card.dataset.postType = 'testimony';
       safeText('p', 'wall-card-body', item.body),
       safeText('small', 'wall-card-by', item.display_name || 'Anonymous')
     );
-
+    card.append(createCommentSection(item, 'testimony'));
     root.append(card);
   });
 }
