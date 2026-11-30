@@ -175,6 +175,8 @@ card.dataset.postType = 'prayer';
       safeText('small', 'wall-card-by', item.display_name || 'Anonymous')
     );
 
+    card.append(createCommentSection(item, 'testimony'));
+    
     root.append(card);
   });
 }
