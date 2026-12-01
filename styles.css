@@ -852,3 +852,7 @@
   color: #9a6b1f;
   font-weight: 500;
 }
+/* WORD OF GOD — TEXT CONTRAST */
+.feature-band .feature-copy p {
+  color: #f5f0e6;
+}
