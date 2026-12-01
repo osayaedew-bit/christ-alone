@@ -1,0 +1,22 @@
+
+{
+  "name": "Christ Alone",
+  "short_name": "Christ Alone",
+  "description": "A Christ-centred community devoted to Jesus Christ, Scripture, prayer and testimony.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#101a17",
+  "theme_color": "#101a17",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
