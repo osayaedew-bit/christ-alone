@@ -877,3 +877,23 @@
     animation: none;
   }
 }
+/* SIDEWAYS 3D CROSS ROTATION */
+.brand-mark {
+  animation: cross-sideways 12s linear infinite !important;
+  transform-style: preserve-3d;
+}
+
+@keyframes cross-sideways {
+  from {
+    transform: perspective(400px) rotateY(0deg);
+  }
+  to {
+    transform: perspective(400px) rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark {
+    animation: none !important;
+  }
+}
