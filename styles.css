@@ -856,3 +856,24 @@
 .feature-band .feature-copy p {
   color: #f5f0e6;
 }
+/* CHRIST ALONE — SLOW CONTINUOUS CROSS ROTATION */
+.brand-mark {
+  display: inline-block;
+  transform-origin: center;
+  animation: cross-roll 12s linear infinite;
+}
+
+@keyframes cross-roll {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark {
+    animation: none;
+  }
+}
