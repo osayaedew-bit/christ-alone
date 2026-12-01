@@ -847,3 +847,8 @@
 .wall-empty {
   color: #e1e2da;
 }
+/* CHRIST ALONE — FOUNDATION HEADING */
+.intro h2 em {
+  color: #9a6b1f;
+  font-weight: 500;
+}
