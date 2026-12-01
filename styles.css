@@ -897,3 +897,55 @@
     animation: none !important;
   }
 }
+
+/* CHRIST ALONE — MOBILE PRAYER SECTION LAYOUT FIX */
+
+@media (max-width: 850px) {
+  .community {
+    display: flex;
+    flex-direction: column;
+    gap: 42px;
+    width: 100%;
+    padding: 80px 8vw;
+    position: relative;
+  }
+
+  .community-inner,
+  .community-aside {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .community-aside {
+    align-self: stretch;
+    margin: 0;
+    padding: 28px 0 20px 22px;
+    border-left: 1px solid #c9a96a66;
+  }
+
+  .community-aside p {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .community-inner form,
+  .community-wall {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .community input,
+  .community textarea {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .testimonies {
+    display: block;
+    position: relative;
+    width: 100%;
+    margin: 0;
+    clear: both;
+  }
+}
