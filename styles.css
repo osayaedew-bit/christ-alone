@@ -755,3 +755,95 @@
     padding: 17px;
   }
 }
+/* CHRIST ALONE — TEXT VISIBILITY & CONTRAST FIX */
+
+.daily-scriptures,
+#devotional {
+  background: #101a17;
+  color: #f5f0e6;
+}
+
+.daily-scriptures .devotional-heading h2,
+#devotional .devotional-heading h2 {
+  color: #ffffff;
+}
+
+.daily-scriptures .devotional-heading p,
+#devotional .devotional-heading p {
+  color: #e0e3dc;
+}
+
+.daily-scriptures .devotional-date,
+#devotional .devotional-date {
+  color: #d1d2ca;
+}
+
+#scripture-reference,
+#daily-scripture-reference {
+  color: #ffffff;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 4vw, 43px);
+}
+
+#scripture-text,
+#daily-scripture-text {
+  color: #f5f0e6;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(21px, 3vw, 30px);
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.daily-scriptures .devotional-translation,
+#devotional .devotional-translation {
+  color: #d1d2ca;
+}
+
+.daily-scriptures .archive-heading h3,
+#devotional .archive-heading h3 {
+  color: #ffffff;
+}
+
+.daily-scriptures .archive-heading p,
+#devotional .archive-heading p {
+  color: #d1d2ca;
+}
+
+.daily-scriptures .archive-entry h4,
+#devotional .archive-entry h4 {
+  color: #ffffff;
+}
+
+.daily-scriptures .archive-entry,
+#devotional .archive-entry {
+  background: #1b2a24;
+  border-color: #ffffff35;
+}
+
+.daily-scriptures .archive-view-button,
+#devotional .archive-view-button {
+  color: #f0d49a;
+  border-color: #c9a96a;
+}
+
+.daily-scriptures .archive-view-button:hover,
+#devotional .archive-view-button:hover {
+  background: #c9a96a;
+  color: #101a17;
+}
+
+.intro-grid p,
+.feature-copy p,
+.daily-grid p,
+.testimony-head p,
+.salvation-grid p {
+  color: #454b45;
+}
+
+.small-note {
+  color: #555b53;
+}
+
+.wall-empty {
+  color: #e1e2da;
+}
