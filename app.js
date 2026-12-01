@@ -776,3 +776,147 @@ renderSavedBibleVerses();
   renderDevotionalArchive();
   displayDevotional(new Date().getDay());
 })();
+/* CHRIST ALONE — DAILY NKJV SCRIPTURE */
+
+(function () {
+  const dateElement = document.getElementById('scripture-date');
+  const referenceElement = document.getElementById('scripture-reference');
+  const scriptureElement = document.getElementById('scripture-text');
+  const archiveElement = document.getElementById('scripture-archive-list');
+
+  if (!dateElement || !referenceElement || !scriptureElement || !archiveElement) {
+    return;
+  }
+
+  function getLagosDate() {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Africa/Lagos',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).formatToParts(new Date());
+
+    const year = parts.find(p => p.type === 'year').value;
+    const month = parts.find(p => p.type === 'month').value;
+    const day = parts.find(p => p.type === 'day').value;
+
+    return `${year}-${month}-${day}`;
+  }
+
+  function formatDate(date) {
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Africa/Lagos',
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }).format(new Date(date + 'T12:00:00Z'));
+  }
+
+  function displayScripture(entry) {
+    dateElement.textContent = formatDate(entry.scripture_date);
+    referenceElement.textContent = entry.scripture_reference;
+    scriptureElement.textContent = entry.scripture_text;
+  }
+
+  async function loadScriptures() {
+    const today = getLagosDate();
+
+    referenceElement.textContent = '';
+    scriptureElement.textContent = "Loading today's Scripture...";
+    dateElement.textContent = formatDate(today);
+    archiveElement.replaceChildren();
+
+    const { data: todayEntry, error: todayError } = await db
+      .from('daily_scriptures')
+      .select('scripture_date, scripture_reference, scripture_text')
+      .eq('scripture_date', today)
+      .eq('published', true)
+      .maybeSingle();
+
+    if (todayError) {
+      scriptureElement.textContent = 'Unable to load today’s Scripture. Please try again later.';
+      console.error(todayError);
+      return;
+    }
+
+    if (todayEntry) {
+      displayScripture(todayEntry);
+    } else {
+      referenceElement.textContent = 'Coming soon';
+      scriptureElement.textContent = 'Today’s featured Scripture has not been published yet.';
+    }
+
+    const { data: archive, error: archiveError } = await db
+      .from('daily_scriptures')
+      .select('scripture_date, scripture_reference, scripture_text')
+      .lt('scripture_date', today)
+      .eq('published', true)
+      .order('scripture_date', { ascending: false })
+      .limit(100);
+
+    if (archiveError) {
+      console.error(archiveError);
+      return;
+    }
+
+    if (!archive || archive.length === 0) {
+      const empty = document.createElement('p');
+      empty.textContent = 'Previous Scripture selections will appear here.';
+      archiveElement.append(empty);
+      return;
+    }
+
+    archive.forEach(entry => {
+      const item = document.createElement('div');
+      item.className = 'archive-entry';
+
+      const details = document.createElement('div');
+      details.className = 'archive-entry-details';
+
+      const date = document.createElement('span');
+      date.className = 'archive-entry-day';
+      date.textContent = formatDate(entry.scripture_date);
+
+      const reference = document.createElement('h4');
+      reference.textContent = entry.scripture_reference;
+
+      details.append(date, reference);
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'archive-view-button';
+      button.textContent = 'View Scripture';
+
+      button.addEventListener('click', () => {
+        displayScripture(entry);
+        document.getElementById('daily-scriptures').scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        });
+      });
+
+      item.append(details, button);
+      archiveElement.append(item);
+    });
+  }
+
+  loadScriptures();
+
+  // Refresh the featured Scripture at the next Lagos midnight.
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Lagos',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(now);
+
+  const year = Number(parts.find(p => p.type === 'year').value);
+  const month = Number(parts.find(p => p.type === 'month').value);
+  const day = Number(parts.find(p => p.type === 'day').value);
+
+  const nextMidnight = Date.UTC(year, month - 1, day + 1) - 3600000;
+
+  setTimeout(loadScriptures, Math.max(1000, nextMidnight - now.getTime() + 1000));
+})();
