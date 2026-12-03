@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "christ-alone-v1";
+const CACHE_NAME = "christ-alone-v2";
 
 const FILES_TO_CACHE = [
   "./",
@@ -7,7 +7,9 @@ const FILES_TO_CACHE = [
   "./styles.css",
   "./app.js",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {
