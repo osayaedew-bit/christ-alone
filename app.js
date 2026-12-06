@@ -353,8 +353,9 @@ function createCommentSection(item, postType) {
   const referenceElement = document.getElementById('scripture-reference');
   const scriptureElement = document.getElementById('scripture-text');
   const archiveElement = document.getElementById('scripture-archive-list');
-
-  if (!dateElement || !referenceElement || !scriptureElement || !archiveElement) {
+  const returnTodayButton = document.getElementById('scripture-return-today');
+let todayEntry = null;
+  if (!dateElement || if (!dateElement || !referenceElement || !scriptureElement || !archiveElement || !returnTodayButton) {!referenceElement || !scriptureElement || !archiveElement) {
     return;
   }
 
@@ -384,10 +385,29 @@ function createCommentSection(item, postType) {
   }
 
   function displayScripture(entry) {
-    dateElement.textContent = formatDate(entry.scripture_date);
-    referenceElement.textContent = entry.scripture_reference;
-    scriptureElement.textContent = entry.scripture_text;
+  dateElement.textContent = formatDate(entry.scripture_date);
+  referenceElement.textContent = entry.scripture_reference;
+  scriptureElement.textContent = entry.scripture_text;
+  returnTodayButton.hidden = entry.scripture_date === getLagosDate();
+}
+
+function returnToToday() {
+  if (todayEntry) {
+    displayScripture(todayEntry);
+  } else {
+    dateElement.textContent = formatDate(getLagosDate());
+    referenceElement.textContent = 'Coming soon';
+    scriptureElement.textContent = 'Today’s featured Scripture has not been published yet.';
+    returnTodayButton.hidden = true;
   }
+
+  document.getElementById('daily-scriptures').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+}
+
+returnTodayButton.addEventListener('click', returnToToday);
 
   async function loadScriptures() {
     const today = getLagosDate();
@@ -397,7 +417,9 @@ function createCommentSection(item, postType) {
     dateElement.textContent = formatDate(today);
     archiveElement.replaceChildren();
 
-    const { data: todayEntry, error: todayError } = await db
+    const {todayEntry = null;
+
+const { data: fetchedTodayEntry, error: todayError } = await db data: todayEntry, error: todayError } = await db
       .from('daily_scriptures')
       .select('scripture_date, scripture_reference, scripture_text')
       .eq('scripture_date', today)
@@ -409,10 +431,11 @@ function createCommentSection(item, postType) {
       console.error(todayError);
       return;
     }
-
+todayEntry = fetchedTodayEntry;
     if (todayEntry) {
       displayScripture(todayEntry);
     } else {
+      returnTodayButton.hidden = true;
       referenceElement.textContent = 'Coming soon';
       scriptureElement.textContent = 'Today’s featured Scripture has not been published yet.';
     }
