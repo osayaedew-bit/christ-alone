@@ -354,8 +354,10 @@ function createCommentSection(item, postType) {
   const scriptureElement = document.getElementById('scripture-text');
   const archiveElement = document.getElementById('scripture-archive-list');
   const returnTodayButton = document.getElementById('scripture-return-today');
-let todayEntry = null;
-  if (!dateElement || if (!dateElement || !referenceElement || !scriptureElement || !archiveElement || !returnTodayButton) {!referenceElement || !scriptureElement || !archiveElement) {
+
+  let todayEntry = null;
+
+  if (!dateElement || !referenceElement || !scriptureElement || !archiveElement || !returnTodayButton) {
     return;
   }
 
@@ -385,29 +387,29 @@ let todayEntry = null;
   }
 
   function displayScripture(entry) {
-  dateElement.textContent = formatDate(entry.scripture_date);
-  referenceElement.textContent = entry.scripture_reference;
-  scriptureElement.textContent = entry.scripture_text;
-  returnTodayButton.hidden = entry.scripture_date === getLagosDate();
-}
-
-function returnToToday() {
-  if (todayEntry) {
-    displayScripture(todayEntry);
-  } else {
-    dateElement.textContent = formatDate(getLagosDate());
-    referenceElement.textContent = 'Coming soon';
-    scriptureElement.textContent = 'Today’s featured Scripture has not been published yet.';
-    returnTodayButton.hidden = true;
+    dateElement.textContent = formatDate(entry.scripture_date);
+    referenceElement.textContent = entry.scripture_reference;
+    scriptureElement.textContent = entry.scripture_text;
+    returnTodayButton.hidden = entry.scripture_date === getLagosDate();
   }
 
-  document.getElementById('daily-scriptures').scrollIntoView({
-    behavior: 'smooth',
-    block: 'center'
-  });
-}
+  function returnToToday() {
+    if (todayEntry) {
+      displayScripture(todayEntry);
+    } else {
+      dateElement.textContent = formatDate(getLagosDate());
+      referenceElement.textContent = 'Coming soon';
+      scriptureElement.textContent = 'Today’s featured Scripture has not been published yet.';
+      returnTodayButton.hidden = true;
+    }
 
-returnTodayButton.addEventListener('click', returnToToday);
+    document.getElementById('daily-scriptures').scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+  }
+
+  returnTodayButton.addEventListener('click', returnToToday);
 
   async function loadScriptures() {
     const today = getLagosDate();
@@ -415,11 +417,10 @@ returnTodayButton.addEventListener('click', returnToToday);
     referenceElement.textContent = '';
     scriptureElement.textContent = "Loading today's Scripture...";
     dateElement.textContent = formatDate(today);
+    returnTodayButton.hidden = true;
     archiveElement.replaceChildren();
 
-    const {todayEntry = null;
-
-const { data: fetchedTodayEntry, error: todayError } = await db data: todayEntry, error: todayError } = await db
+    const { data: fetchedTodayEntry, error: todayError } = await db
       .from('daily_scriptures')
       .select('scripture_date, scripture_reference, scripture_text')
       .eq('scripture_date', today)
@@ -431,11 +432,12 @@ const { data: fetchedTodayEntry, error: todayError } = await db data: todayEntry
       console.error(todayError);
       return;
     }
-todayEntry = fetchedTodayEntry;
+
+    todayEntry = fetchedTodayEntry;
+
     if (todayEntry) {
       displayScripture(todayEntry);
     } else {
-      returnTodayButton.hidden = true;
       referenceElement.textContent = 'Coming soon';
       scriptureElement.textContent = 'Today’s featured Scripture has not been published yet.';
     }
